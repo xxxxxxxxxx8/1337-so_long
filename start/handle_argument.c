@@ -29,8 +29,11 @@ void	handle_argument(int argc, char *argv[])
 	}
 }
 
-int	handl_key(int keycode, t_game *game)
+int	handl_key(int keycode, void *param)
 {
+	t_game	*game;
+
+	game = param;
 	if (keycode == 65307)
 		exit_game(game);
 	else if (keycode == 'w' || keycode == 65362)

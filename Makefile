@@ -13,13 +13,13 @@
 NAME		= so_long
 
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror 
+CFLAGS		= -std=gnu17 -Wall -Wextra -Werror
 
 SRC_DIR		= start
 OBJ_DIR		= obj
 LIBFT_DIR	= libft
 
-MLX_DIR		= /usr/include/minilibx-linux
+MLX_DIR		= minilibx-linux
 
 SRCS		= main.c \
 			  check_path.c \
@@ -48,10 +48,16 @@ NC			= \033[0m
 
 all: $(NAME)
 
+$(OBJS): | $(MLX)
+
 $(NAME): $(OBJ_DIR) $(LIBFT) $(LIBFTPRINTF) $(OBJS)
 	@echo "$(YELLOW)Linking $(NAME)...$(NC)"
 	$(CC) $(OBJS) $(LIBS) -o $(NAME)
 	@echo "$(GREEN)$(NAME) successfully compiled!$(NC)"
+
+$(MLX):
+	[ -d $(MLX_DIR) ] || git clone --depth 1 https://github.com/42paris/minilibx-linux.git $(MLX_DIR)
+	$(MAKE) -C $(MLX_DIR) || [ -f $(MLX) ]
 
 $(OBJ_DIR):
 	@mkdir -p $(OBJ_DIR)
@@ -79,8 +85,6 @@ fclean: clean
 	@rm -f $(NAME)
 	@find . -name "*.o" -delete
 	@find . -name "*.a" -delete
-
-
 
 
 re: fclean all

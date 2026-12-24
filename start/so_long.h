@@ -64,7 +64,7 @@ typedef struct s_read
 void		read_map(char *file, t_game *game);
 void		load_texture(t_game *game);
 void		move_player(t_game *game, int x_coordinate, int y_coordinate);
-int			handl_key(int keycode, t_game *game);
+int			handl_key(int keycode, void *param);
 void		handle_argument(int ac, char *av[]);
 void		free_map(t_game *game);
 void		handle_characters(t_game *game);
