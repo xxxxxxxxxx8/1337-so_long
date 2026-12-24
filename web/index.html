@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>so_long, a small maze written in C</title>
+  <meta name="description" content="Eat every cherry, then find the door. A maze game written in C, right in your browser.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -5 10 10'><circle r='4.6' fill='%23ffcc4d'/><path d='M0 0L6-4v8z' fill='%23000080'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="module">
+    const page = document.documentElement;
+    const moves = document.querySelector('#moves');
+    const stage = document.querySelector('#stage');
+    stage.addEventListener('map', event => {
+      page.style.setProperty('--columns', event.detail.indexOf('\n'));
+      moves.textContent = '0 moves';
+    });
+    stage.addEventListener('said', event => {
+      const count = event.detail.match(/Mouvement : (\d+)\n$/)?.[1];
+      if (count) moves.textContent = count === '1' ? '1 move' : `${count} moves`;
+    });
+  </script>
+  <script type="module" src="play.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>so_long</h1>
+      <p>Eat every cherry, then leave through the door. The fewer moves, the better.</p>
+    </div>
+    <nav>
+      <output id="moves">0 moves</output>
+      <label>Map <select id="map"></select></label>
+      <a href="https://github.com/xxxxxxxxxx8/1337-so_long">Read the code</a>
+    </nav>
+  </header>
+  <main id="stage">
+    <canvas width="1920" height="864" tabindex="0" aria-label="The maze from above"></canvas>
+    <div id="over" hidden><p></p><button>Play again</button></div>
+  </main>
+  <footer>
+    <p><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to move, <kbd>Esc</kbd> to leave.</p>
+    <div class="pad">
+      <button data-key="ArrowUp" aria-label="Up">↑</button>
+      <button data-key="ArrowLeft" aria-label="Left">←</button>
+      <button data-key="ArrowDown" aria-label="Down">↓</button>
+      <button data-key="ArrowRight" aria-label="Right">→</button>
+    </div>
+    <noscript>The game needs JavaScript and WebAssembly.</noscript>
+  </footer>
+</body>
+</html>
