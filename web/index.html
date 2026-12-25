@@ -16,7 +16,7 @@
       moves.textContent = '0 moves';
     });
     stage.addEventListener('said', event => {
-      const count = event.detail.match(/Mouvement : (\d+)\n$/)?.[1];
+      const count = event.detail.replace(/\x1b\[[\d;]*m/g, '').match(/(\d+)( moves!)?\n$/)?.[1];
       if (count) moves.textContent = count === '1' ? '1 move' : `${count} moves`;
     });
   </script>
