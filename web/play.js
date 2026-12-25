@@ -47,7 +47,7 @@ function tick() {
 
 function finish() {
   cancelAnimationFrame(next);
-  over.querySelector('p').textContent = said.replace(/\x1b\[[\d;]*m/g, '').trim().split('\n').slice(-4).join('\n') || 'The game closed.';
+  over.querySelector('p').textContent = said.replace(/\x1b\[[\d;]*m|Mouvement : \d+\n/g, '').trim().split('\n').slice(-4).join('\n') || 'The game closed.';
   over.hidden = false;
   over.querySelector('button').focus();
 }
