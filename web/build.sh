@@ -9,7 +9,7 @@ $zig cc -target wasm32-wasi -O2 -flto -s -w -fno-sanitize=undefined \
 	-Dopen=web_open -Dread=web_read -Dclose=web_close \
 	-Iweb/include/minilibx-linux -Iweb/include -Ilibft $(find start libft -name '*.c' ! -name '*_bonus.c') web/mlx_web.c -o site/so_long.wasm
 
-cp -r textures maps web/index.html web/style.css web/play.js web/mlx.js web/silkscreen* site
+cp -r textures maps web/index.html web/style.css web/*.js web/silkscreen* site
 rm site/maps/map.ber
 cd site
 printf '{"program": "so_long", "start": "maps/map1337.ber", "files": [%s]}\n' \

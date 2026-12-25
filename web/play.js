@@ -56,6 +56,7 @@ function press(name, pressed) {
   const code = keyCode(name);
   if (!code || held.has(code) === pressed) return;
   pressed ? held.add(code) : held.delete(code);
+  stage.dispatchEvent(new CustomEvent('key', { detail: code }));
   if (game && !game.key(pressed, code)) finish();
 }
 
@@ -68,6 +69,7 @@ function again(name) {
 function releaseAll() {
   for (const code of [...held]) {
     held.delete(code);
+    stage.dispatchEvent(new CustomEvent('key', { detail: code }));
     game?.key(false, code);
   }
 }
