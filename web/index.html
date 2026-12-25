@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>so_long, a small maze written in C</title>
   <meta name="description" content="Eat every cherry, then find the door. A maze game written in C, right in your browser.">
+  <meta name="theme-color" content="#000080">
+  <link rel="canonical" href="https://xxxxxxxxxx8.github.io/1337-so_long/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xxxxxxxxxx8.github.io/1337-so_long/">
+  <meta property="og:title" content="so_long, a small maze written in C">
+  <meta property="og:description" content="Eat every cherry, then find the door. A maze game written in C, right in your browser.">
+  <meta property="og:image" content="https://xxxxxxxxxx8.github.io/1337-so_long/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A maze of blue bricks that spells 1337, and cherries that spell 42. Pac-Man has eaten the first few.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -5 10 10'><circle r='4.6' fill='%23ffcc4d'/><path d='M0 0L6-4v8z' fill='%23000080'/></svg>">
   <link rel="stylesheet" href="style.css">
   <script type="module">
@@ -30,8 +41,14 @@
     </div>
     <nav>
       <output id="moves">0 moves</output>
-      <label>Map <select id="map"></select></label>
+      <label>Map
+        <select id="map">
+          <option value="maps/map1337.ber">1337 42</option>
+          <option value="maps/map1.ber">One cherry</option>
+        </select>
+      </label>
       <a href="https://github.com/xxxxxxxxxx8/1337-so_long">Read the code</a>
+      <a href="https://github.com/xxxxxxxxxx8">More projects</a>
     </nav>
   </header>
   <main id="stage">

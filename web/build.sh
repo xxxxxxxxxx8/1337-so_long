@@ -11,6 +11,7 @@ $zig cc -target wasm32-wasi -O2 -flto -s -w -fno-sanitize=undefined \
 
 cp -r textures maps web/index.html web/style.css web/play.js web/mlx.js web/silkscreen* site
 rm site/maps/map.ber
+cp web/preview.png site
 cd site
 printf '{"program": "so_long", "start": "maps/map1337.ber", "files": [%s]}\n' \
 	"$(find textures maps -type f | sort | sed 's/.*/"&"/' | paste -sd,)" > files.json
